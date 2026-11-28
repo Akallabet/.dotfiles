@@ -152,7 +152,13 @@ return {
       clojure_lsp = {},
       terraformls = {},
       yamlls = {},
-      ts_ls = {},
+      -- TypeScript 7 (native) serves LSP from the project's own tsc; ts_ls needs tsserver.js, which TS 7 dropped
+      tsgo = {
+        cmd = function(dispatchers, config)
+          local tsc = (config.root_dir or vim.fn.getcwd()) .. '/node_modules/.bin/tsc'
+          return vim.lsp.rpc.start({ tsc, '--lsp', '--stdio' }, dispatchers)
+        end,
+      },
       tailwindcss = {
         filetypes = { 'html', 'css', 'scss', 'sass', 'less', 'stylus', 'javascript', 'typescript', 'vue' },
       },
